@@ -26,7 +26,7 @@
       </nav>
       <div class="tools">
         <details class="languages">
-          <summary aria-label="语言 (中文)"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" /></svg> 中文 <svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg></summary>
+          <summary><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" /></svg> 中文 <svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg></summary>
           <ul>
             <li><a href="../en/" lang="en" hreflang="en" data-lang-set="en">English</a></li>
             <li><a href="../zh/" lang="zh-CN" hreflang="zh-CN" data-lang-set="zh" aria-current="page">中文</a></li>
@@ -44,7 +44,7 @@
         <p>让多个 AI 智能体在同一个项目中分工协作。按代码变更选择检查，从每个拉取请求追溯到原始结果。</p>
         <div class="actions">
           <a class="primary" href="#start">开始使用 <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
-          <a href="https://github.com/chrono-harness/chrono-harness-main/blob/dev/README.zh-CN.md"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg> 阅读文档</a>
+          <a href="#walkthrough"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg> 实战案例</a>
         </div>
       </div>
     </div>
@@ -89,9 +89,51 @@ mise current</code></pre>
         </div>
       </div>
       <p>用 <code>mise current</code> 确认已安装的版本。项目规则见 <code>AGENTS.md</code>，本地命令见 <code>.chrono-harness/USAGE.md</code>。 <a href="https://github.com/chrono-harness/chrono-harness-copier#update-tools-or-the-template">版本与更新 <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a></p>
+      <p class="next"><a href="#walkthrough">下一步，跟着一次真实变更核对交付 <span aria-hidden="true">↓</span></a></p>
+    </section>
+    <section class="wrap" id="walkthrough">
+      <div class="kicker">02 / 实战案例</div>
+      <h2>一次语言地址变更是怎样上线的？</h2>
+      <p class="lead">本站把语言入口缩短为 <code>en/</code> 和 <code>zh/</code>。从一个旧书签出发，看看团队如何确认读者还能打开原来的语言。</p>
+      <div class="case">
+        <ol class="trail">
+          <li>
+            <h3><a href="https://github.com/chrono-harness/chrono-harness-pages/issues/10">Issue #10</a> · 定义验收条件</h3>
+            <p>先看<a href="https://github.com/chrono-harness/chrono-harness-pages/issues/10#issuecomment-7904350657">谁认领了任务</a>。新地址要有完整正文，旧地址也要把读者带到相同语言。</p>
+          </li>
+          <li>
+            <h3><a href="https://github.com/chrono-harness/chrono-harness-pages/pull/11">PR #11</a> · 锁定变更</h3>
+            <p>在 Files changed 里看 <code>site.toml</code> 如何保留旧入口。记下 PR 源分支的提交 <code>7323e6c</code>。</p>
+          </li>
+          <li>
+            <h3><a href="https://github.com/chrono-harness/chrono-harness-pages/actions/runs/50747895625/attempts/1">检查记录 50747895625</a> · 第 1 次</h3>
+            <p>确认运行对应同一源提交。对照<a href="https://github.com/chrono-harness/chrono-harness-pages/actions/runs/50747895625/job/156597810335">计划</a>与<a href="https://github.com/chrono-harness/chrono-harness-pages/actions/runs/50747895625/job/156597909511">输入验证</a>，再看 <a href="https://github.com/chrono-harness/chrono-harness-pages/actions/runs/50747895625/job/156599015601">Check 汇总</a>。</p>
+          </li>
+          <li>
+            <h3><a href="https://github.com/chrono-harness/chrono-harness-pages/actions/runs/50748467853/job/156600438228">Pages</a> · 核对发布</h3>
+            <p>这次合入产生了<a href="https://github.com/chrono-harness/chrono-harness-pages/commit/de2b52b669464a5d9e0ff9b2baf84e80fce3080b">新提交</a>。<a href="https://github.com/chrono-harness/chrono-harness-pages/actions/runs/50748467783">主干检查</a>和发布任务都对应 <code>de2b52b</code>。试试<a href="../chinese/">旧中文书签</a>，地址应转到 <code>zh/</code>。</p>
+          </li>
+        </ol>
+        <div class="verify">
+          <h3>在终端复核</h3>
+          <p>使用已登录的 GitHub CLI 查询这两条历史记录。以下命令只读取公开信息。</p>
+          <pre><code>repo=chrono-harness/chrono-harness-pages
+gh pr view 11 -R "$repo" \
+  --json headRefOid,mergeCommit
+gh run view 50748467853 -R "$repo" \
+  --json headSha,conclusion</code></pre>
+          <dl>
+            <div><dt>headRefOid</dt><dd>7323e6c</dd></div>
+            <div><dt>mergeCommit.oid</dt><dd>de2b52b</dd></div>
+            <div><dt>headSha</dt><dd>de2b52b</dd></div>
+          </dl>
+          <p>上表只列前七位。核对完整值时，发布运行的 <code>headSha</code> 应与合入提交相同，<code>conclusion</code> 应为 <code>success</code>。</p>
+          <a href="#checks">结果对不上？按症状排查 <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
     </section>
     <section class="wrap" id="components">
-      <div class="kicker">02 / COMPONENTS</div>
+      <div class="kicker">03 / COMPONENTS</div>
       <h2>组件目录</h2>
       <div class="catalog">
         <a href="https://github.com/chrono-harness/chrono-harness-instructions"><strong>chrono-instructions</strong><span>生成项目指南，同步协作规则</span><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
@@ -104,14 +146,25 @@ mise current</code></pre>
       <a href="https://github.com/chrono-harness/chrono-harness-main#component-ownership">查看所有组件与职责 <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
     </section>
     <section class="wrap" id="checks">
-      <div class="kicker">03 / DIAGNOSTICS</div>
-      <h2>如何追查一次失败的检查？</h2>
-      <p>以 <a href="https://github.com/chrono-harness/chrono-harness-example/actions">GitHub Actions 示例项目</a> 为例，打开与 PR 提交匹配的工作流运行记录。</p>
-      <ol>
-        <li>查看 <code>detect</code> 的输出，确认哪些任务被选中，哪些被跳过。</li>
-        <li>打开失败的任务，找到第一条错误，对照输入文件和命令。</li>
-        <li>在 <code>Example / aggregate</code> 核对同一次运行上传的报告。缺少原始结果也会让汇总失败。</li>
-      </ol>
+      <div class="kicker">04 / DIAGNOSTICS</div>
+      <h2>从异常现象找到下一步</h2>
+      <p>先记下仓库、PR 提交、运行编号和尝试次数。下面是排查方法，<a href="#walkthrough">上面的案例</a>已通过检查。</p>
+      <details>
+        <summary>检查通过了，但提交对不上</summary>
+        <p>从 PR 的 Checks 打开运行，比较源提交与 PR 当前的完整 SHA。如果 PR 有新提交，回到新提交的运行。核对发布时则使用合入提交，并打开实际部署任务，确认它执行成功。</p>
+      </details>
+      <details>
+        <summary>任务失败，汇总只显示失败状态</summary>
+        <p>展开第一个失败的步骤，记下原始命令、输入和首条错误。沿项目的 <code>.chrono-harness/USAGE.md</code> 在相同输入下复现，修复后重跑受影响的检查，再核对修复提交的汇总。</p>
+      </details>
+      <details>
+        <summary>没看到报告，怎样判断是否漏跑？</summary>
+        <p>先看计划。PR #11 的 <a href="https://github.com/chrono-harness/chrono-harness-pages/actions/runs/50747895625/job/156599015601">Check</a> 按计划跳过了浏览器报告下载。若计划要求报告，请核对相应轮次的生成和上传步骤。原件齐全且汇总通过后再验收。</p>
+      </details>
+      <details>
+        <summary>接入后去哪里核对自己的任务名？</summary>
+        <p>打开仓库里的工作流和单元登记。以<a href="https://github.com/chrono-harness/chrono-harness-example/actions">示例仓库</a>为例，<code>detect</code> 选择任务，选中的任务上传结果，<code>Example / aggregate</code> 校验原件。项目可以使用不同的任务名。</p>
+      </details>
       <a href="https://github.com/chrono-harness/chrono-harness-main#trace-a-pull-request-check">阅读排障指南 <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
     </section>
   </main>
