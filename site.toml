@@ -7,10 +7,14 @@ repo = ""
 # Pages 根地址（PDF/EPUB 中的外链用它拼绝对地址）。留空则由 repo 推断为 https://<owner>.github.io/<name>/。
 base_url = ""
 # 站点界面语言；第一个为默认语言。每本书可以只启用其中一部分。
-languages = ["zh", "en"]
-homepage = "pages/harness/home.html"
-# 保留模板生成的书目，错误页独立返回官网。
-post_build = ["sh", "-ec", 'mv "$TBOOK_SITE_OUT/not-found.html" "$TBOOK_SITE_OUT/404.html"']
+languages = ["en", "zh"]
+homepage = "static/english/index.html"
+# 根页复用英文内容，清除显式语言并将相对路径移到上一级。
+post_build = ["sh", "-ec", """
+cd "$TBOOK_SITE_OUT"
+mv not-found.html 404.html
+sed -e 's/ data-page-lang="en"//' -e 's|"[.][.]/|"./|g' english/index.html > index.html
+"""]
 nyx_assistant = false
 
 [site.mounts]

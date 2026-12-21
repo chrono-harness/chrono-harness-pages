@@ -1,14 +1,17 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-langs="en zh" data-default-lang="en" data-page-lang="zh"
+      data-lang-meta='{"zh":{"bcp47":"zh-CN"}}'
+      data-language-paths='{"en":"../english/","zh":"../chinese/"}'>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chrono Harness · 多智能体协作开发工具</title>
   <meta name="description" content="让多个 AI 智能体在同一项目中协作。按变更选择检查，从拉取请求追溯到原始结果。">
-  <link rel="alternate" hreflang="zh-CN" href="./">
-  <link rel="alternate" hreflang="en" href="english/">
-  <link rel="stylesheet" href="site-theme.css">
-  <link rel="icon" href="mark.svg">
+  <link rel="alternate" hreflang="en" href="../english/">
+  <link rel="alternate" hreflang="zh-CN" href="../chinese/">
+  <script src="../assets/site.js"></script>
+  <link rel="stylesheet" href="../site-theme.css">
+  <link rel="icon" href="../mark.svg">
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到正文</a>
@@ -22,7 +25,13 @@
         <a href="https://github.com/chrono-harness/chrono-harness-main/blob/dev/README.zh-CN.md">文档 <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
       </nav>
       <div class="tools">
-        <a hreflang="en" lang="en" href="english/"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" /></svg> EN</a>
+        <details class="languages">
+          <summary aria-label="语言 (中文)"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" /></svg> 中文 <svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg></summary>
+          <ul>
+            <li><a href="../english/" lang="en" hreflang="en" data-lang-set="en">English</a></li>
+            <li><a href="../chinese/" lang="zh-CN" hreflang="zh-CN" data-lang-set="zh" aria-current="page">中文</a></li>
+          </ul>
+        </details>
         <a class="github" href="https://github.com/chrono-harness/chrono-harness-main">GitHub <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
       </div>
     </div>
