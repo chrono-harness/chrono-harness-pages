@@ -11,7 +11,7 @@ pages/harness/home.html ── site.homepage ──> _site/index.html
 static/english/index.html ── 原样复制 ──────> _site/english/index.html
 static/ ─────────────────── 样式和主图 ────> 两种语言共用
 pages/chrono/styles/fonts/ ── 挂载 ────────> fonts/ 含字体授权
-pages/harness/404.html ── 组装后复制 ──────> 错误地址可回到项目根
+static/not-found.html ── 组装后重命名 ──────> 错误地址可回到项目根
 候选 PR -> 三项检查 -> main -> Pages -> 公网逐页验证
 ```
 
