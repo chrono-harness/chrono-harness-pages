@@ -8,15 +8,15 @@
 
 ```text
 static/english/index.html ── 去除显式语言并调整路径 ──> _site/index.html
-static/chinese/index.html ── 原样复制 ──────> _site/chinese/index.html
-static/english/index.html ── 原样复制 ──────> _site/english/index.html
+static/chinese/index.html ── 发布正文 ──────> _site/zh/index.html
+static/english/index.html ── 发布正文 ──────> _site/en/index.html
 static/ ─────────────────── 样式和主图 ────> 两种语言共用
 pages/chrono/styles/fonts/ ── 挂载 ────────> fonts/ 含字体授权
 static/not-found.html ── 组装后重命名 ──────> 错误地址可回到项目根
 候选 PR -> 三项检查 -> main -> Pages -> 公网逐页验证
 ```
 
-模板保留 `zh/`、`en/` 和 `library/` 供书目使用。通过 `books.hide` 隐藏模板示例，官网不链接空书目。模板原有后处理会写入示例项目页，本站仅处理根页和 404。错误页从任意深度使用公开的完整地址，其余站内链接均相对当前页。移动仓库时同步核对错误页链接。
+模板为书目预留 `zh/`、`en/` 和 `library/`。本站用 `books.hide` 隐藏示例。组装后通过 `jq` 确认 `manifest.json` 中没有书籍，再移除空书目摘要并在 `en/`、`zh/` 发布双语首页。`english/`、`chinese/` 只负责旧链接跳转。有书时停止构建，避免覆盖书目。错误页从任意深度使用公开的完整地址，其余站内链接均相对当前页。移动仓库时同步核对错误页链接。
 
 [主仓说明](https://github.com/chrono-harness/chrono-harness-main/blob/bb54ca32b26281dd28431c05595c8bd51d1723fd/README.md)提供组件分工及诊断示例。[Copier 指南](https://github.com/chrono-harness/chrono-harness-copier/blob/dc033eb90a0ec49c14f00bbb6d36da3021a8b6e6/README.md#add-the-template)提供稳定版命令。更新时核对实际版本、两种语言、平台和选项。组件详情链接到各自维护的仓库。
 
