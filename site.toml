@@ -9,12 +9,25 @@ base_url = ""
 # 站点界面语言；第一个为默认语言。每本书可以只启用其中一部分。
 languages = ["en", "zh"]
 homepage = "static/english/index.html"
-# 根页复用英文内容，清除显式语言并将相对路径移到上一级。
-post_build = ["sh", "-ec", """
+# 本站没有书籍，语言入口发布官网。若将来添加图书，先为书目规划独立路径。
+post_build = ["sh", "-ec", '''
 cd "$TBOOK_SITE_OUT"
+jq -e 'if .books == [] then .localized_catalogue_sha256 = {} else error("Language routes need a book catalogue") end' manifest.json > manifest.tmp
+mv manifest.tmp manifest.json
 mv not-found.html 404.html
-sed -e 's/ data-page-lang="en"//' -e 's|"[.][.]/|"./|g' english/index.html > index.html
-"""]
+mv english/index.html en/index.html
+mv chinese/index.html zh/index.html
+sed -e 's/ data-page-lang="en"//' -e 's|"[.][.]/|"./|g' en/index.html > index.html
+
+redirect() {
+  printf '<!doctype html><meta charset="utf-8"><title>Chrono Harness</title>
+<script>location.replace("../%s/" + location.search + location.hash)</script>
+<meta http-equiv="refresh" content="0;url=../%s/"><a href="../%s/">%s</a>
+' "$2" "$2" "$2" "$3" > "$1/index.html"
+}
+redirect english en English
+redirect chinese zh 中文
+''']
 nyx_assistant = false
 
 [site.mounts]
