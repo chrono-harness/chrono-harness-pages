@@ -1,3 +1,17 @@
+# Chrono Harness 官网
+
+[中文接入指南](https://chrono-harness.github.io/chrono-harness-pages/zh/#start) · [English setup guide](https://chrono-harness.github.io/chrono-harness-pages/en/#start)
+
+- **新建项目**。打开 [GitHub 模板](https://github.com/chrono-harness/chrono-harness-template)，用 **Use this template** 创建仓库，再克隆到本地。
+- **接入已有仓库**。在项目根目录按 [Copier 指南](https://github.com/chrono-harness/chrono-harness-copier#add-the-template) 选择工具，核对生成的 `.chrono-harness/template-answers.yml`。
+- **贡献组件**。从[组件职责表](https://github.com/chrono-harness/chrono-harness-main#component-ownership)找到负责该工具的仓库，在那里提交改动。
+
+前两条路径都要先审阅项目配置。确认可信后按指南安装，用 `mise current` 核对实际版本。检查失败时，按[排障指南](https://chrono-harness.github.io/chrono-harness-pages/zh/#checks)找到第一次出错的命令和输入。
+
+以下建站和图书出版说明供维护本站模板的人使用。修改官网内容请先读[本站的文件分工和验收方法](PROJECT.md)。
+
+---
+
 # Chrono Pages Template
 
 提交 Issue、PR 和创建工作分支前，请阅读 [贡献与协作规范](CONTRIBUTING.md)。
